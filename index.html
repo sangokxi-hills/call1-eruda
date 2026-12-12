@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
-<meta property="og:title" content="1번 메인콜방 · 콜 순번표 · 산곡역 자이힐스테이트 하늘채" />
-<meta property="og:description" content="지금 콜 받을 차례가 실시간으로 바뀝니다. 누가 [이번 콜 완료]를 눌러도 세 명 모두 같은 번호로 맞춰져요." />
+<meta property="og:title" content="메인 · 서브 콜 순번표 · 산곡역 자이힐스테이트 하늘채" />
+<meta property="og:description" content="1번 메인, 2번 서브, 3번 메인, 4번 서브 … 100번까지. 지금 콜 받을 차례가 실시간으로 바뀝니다." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://call1.eruda.kr/" />
 <meta name="theme-color" content="#0f2744" />
-<title>1번 메인콜방 · 콜 순번표 · 산곡역 자이힐스테이트 하늘채</title>
+<title>메인 · 서브 콜 순번표 · 산곡역 자이힐스테이트 하늘채</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📞</text></svg>" />
 <style>
   :root {
@@ -26,7 +26,6 @@
     --warn: #b45309;
     --p1-bg: #dbeafe; --p1-fg: #1e3a8a; --p1-bd: #93c5fd;
     --p2-bg: #dcfce7; --p2-fg: #14532d; --p2-bd: #86efac;
-    --p3-bg: #fef3c7; --p3-fg: #78350f; --p3-bd: #fcd34d;
     --done-bg: #f1f5f9; --done-fg: #94a3b8;
   }
   @media (prefers-color-scheme: dark) {
@@ -42,7 +41,6 @@
       --accent: #3b82f6;
       --p1-bg: #1e3a8a; --p1-fg: #dbeafe; --p1-bd: #3b82f6;
       --p2-bg: #14532d; --p2-fg: #dcfce7; --p2-bd: #22c55e;
-      --p3-bg: #78350f; --p3-fg: #fef3c7; --p3-bd: #f59e0b;
       --done-bg: #0f172a; --done-fg: #475569;
     }
   }
@@ -76,15 +74,15 @@
   .room-badge {
     display: inline-flex; align-items: center; gap: 9px;
     font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
-    background: #2563eb;
+    background: linear-gradient(100deg, #2563eb 0%, #2563eb 50%, #16a34a 50%, #16a34a 100%);
     color: #fff;
     padding: 8px 15px; border-radius: 12px;
     margin-bottom: 12px;
-    box-shadow: 0 4px 14px rgba(37,99,235,0.45);
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
   }
   .room-badge .room-sub {
     font-size: 11.5px; font-weight: 700;
-    background: rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.22);
     padding: 3px 8px; border-radius: 999px;
     white-space: nowrap;
   }
@@ -104,12 +102,19 @@
     flex-wrap: wrap;
   }
   .now-label { font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
-  .now-main { display: flex; align-items: baseline; gap: 10px; }
+  .now-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .now-num {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 34px; font-weight: 800; letter-spacing: -0.5px;
   }
   .now-name { font-size: 28px; font-weight: 800; }
+  .now-pill {
+    font-size: 15px; font-weight: 800;
+    padding: 4px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.18);
+    white-space: nowrap;
+  }
   .next-info {
     font-size: 13px; color: #e2e8f0;
     background: rgba(0,0,0,0.22);
@@ -150,8 +155,6 @@
   }
   .sync-dot.live { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.22); }
   .sync-dot.err { background: #f87171; }
-  .sync-spin { animation: spin 0.9s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* Toast */
   .toast {
@@ -186,7 +189,7 @@
 
   /* Stats */
   .stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
     margin-bottom: 12px;
   }
   .stat-card {
@@ -196,7 +199,9 @@
     padding: 10px 12px;
     display: flex; flex-direction: column; gap: 4px;
   }
-  .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .stat-card.mine { border-width: 2px; }
+  .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; gap: 6px; }
+  .stat-top .badge { font-size: 12.5px; padding: 3px 9px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .stat-val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 18px; font-weight: 800; }
   .stat-sub { font-size: 11px; color: var(--text-muted); }
@@ -250,7 +255,6 @@
   }
   .p1 { background: var(--p1-bg); color: var(--p1-fg); border-color: var(--p1-bd); }
   .p2 { background: var(--p2-bg); color: var(--p2-fg); border-color: var(--p2-bd); }
-  .p3 { background: var(--p3-bg); color: var(--p3-fg); border-color: var(--p3-bd); }
   .item.done .badge { opacity: 0.65; }
   .tag-now {
     font-size: 10px; font-weight: 800;
@@ -264,25 +268,26 @@
     color: var(--text-muted);
     text-align: center;
   }
+  .foot-note b { color: var(--text); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <div class="hero-title">산곡역 자이힐스테이트 하늘채 · 콜 순번표</div>
+      <div class="hero-title">산곡역 자이힐스테이트 하늘채</div>
       <div class="cycle-badge" id="cycleBadge">1회차 · 완료 0/100</div>
     </div>
-    <div class="room-badge" id="roomBadge">📞 1번 메인콜방<span class="room-sub">전용 순번표</span></div>
+    <div class="room-badge" id="roomBadge">메인 · 서브 콜 순번표<span class="room-sub">1~100번</span></div>
     <div class="now-box">
       <div>
         <div class="now-label">지금 콜 받을 차례</div>
         <div class="now-main">
           <span class="now-num" id="nowNum">01번</span>
-          <span class="now-name" id="nowName">손창현</span>
+          <span class="now-pill" id="nowName">메인</span>
         </div>
       </div>
-      <div class="next-info" id="nextInfo">다음: 02번 윤대용</div>
+      <div class="next-info" id="nextInfo">다음: 02번 서브</div>
     </div>
     <div class="actions">
       <button class="btn-primary" id="btnNext"><span id="btnNextLabel">이번 콜 완료 · 다음 번 ▶</span></button>
@@ -307,17 +312,16 @@
 
   <div class="filters" id="filters">
     <button class="chip active" data-filter="all">전체 (1~100)</button>
-    <button class="chip" data-filter="0">손창현</button>
-    <button class="chip" data-filter="1">윤대용</button>
-    <button class="chip" data-filter="2">유수영</button>
+    <button class="chip" data-filter="0">메인</button>
+    <button class="chip" data-filter="1">서브</button>
   </div>
 
   <section class="grid" id="grid"></section>
 
   <div class="foot-note">
-    1번 메인콜방 전용 순번표 · 1번(손창현) → 2번(윤대용) → 3번(유수영) 순서로 100번까지 반복<br />
+    <b>홀수 번(01·03·05 … 99) = 메인</b> · <b>짝수 번(02·04·06 … 100) = 서브</b> · 100번까지 한 바퀴<br />
     항목을 직접 눌러도 해당 번호로 바로 이동할 수 있어요 · 100번 완료 시 다음 회차 1번부터 자동 순환<br />
-    같은 링크를 세 분이 함께 보면, 누가 눌러도 5초 안에 모두에게 똑같이 반영됩니다 · 다른 방 순번표와는 서로 영향을 주지 않습니다.
+    같은 링크를 함께 보면, 누가 눌러도 5초 안에 모두에게 똑같이 반영됩니다.
   </div>
 </div>
 
@@ -327,9 +331,12 @@
 (function () {
   var API_BASE = "https://script.google.com/macros/s/AKfycbzpagnUx7Q1vXSU60a-LFEMM4YqvMgWzj9G0NQacHz0usCqUEVoiBG2w3AmzCVgtpp85w/exec";
   var ROOM = "main";
-  var NAMES = ["손창현", "윤대용", "유수영"];
-  var P_CLS = ["p1", "p2", "p3"];
-  var DOTS = ["#2563eb", "#16a34a", "#d97706"];
+  var ROLES = ["메인", "서브"];
+  var P_CLS = ["p1", "p2"];
+  var DOTS = ["#2563eb", "#16a34a"];
+  var CYCLES = 2;
+  var TOTAL = 100;
+  var PER_ROLE = TOTAL / CYCLES;
   var POLL_MS = 5000;
   var POLL_MS_IDLE = 15000;
   var ACTIVE_WINDOW_MS = 180000;
@@ -352,7 +359,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  function ownerOf(idx) { return (idx - 1) % 3; }
+  function roleOf(idx) { return (idx - 1) % CYCLES; }
 
   function toast(msg, warn) {
     var el = $("toast");
@@ -452,10 +459,11 @@
   /* ---------- render ---------- */
   function applyState(st) {
     var idx = parseInt(st.current_idx, 10);
-    if (idx >= 1 && idx <= 100) {
+    if (idx >= 1 && idx <= TOTAL) {
       if (state.current_idx !== idx) noteActivity();
       state.current_idx = idx;
-    }    var cyc = parseInt(st.cycle_count, 10);
+    }
+    var cyc = parseInt(st.cycle_count, 10);
     if (cyc >= 1) state.cycle_count = cyc;
     state.updated_at = st.updated_at || "";
     state.updated_by = st.updated_by || "";
@@ -466,29 +474,29 @@
   function render() {
     var currentIdx = state.current_idx;
     var cycleCount = state.cycle_count;
-    var curOwner = ownerOf(currentIdx);
-    var nextIdx = currentIdx === 100 ? 1 : currentIdx + 1;
-    var nextOwner = ownerOf(nextIdx);
+    var curRole = roleOf(currentIdx);
+    var nextIdx = currentIdx === TOTAL ? 1 : currentIdx + 1;
+    var nextRole = roleOf(nextIdx);
 
     $("nowNum").textContent = pad(currentIdx) + "번";
-    $("nowName").textContent = NAMES[curOwner];
+    $("nowName").textContent = ROLES[curRole];
     $("nextInfo").textContent =
-      "다음: " + pad(nextIdx) + "번 " + NAMES[nextOwner] + (currentIdx === 100 ? " (새 회차)" : "");
-    $("cycleBadge").textContent = cycleCount + "회차 · 완료 " + (currentIdx - 1) + "/100";
+      "다음: " + pad(nextIdx) + "번 " + ROLES[nextRole] + (currentIdx === TOTAL ? " (새 회차)" : "");
+    $("cycleBadge").textContent = cycleCount + "회차 · 완료 " + (currentIdx - 1) + "/" + TOTAL;
 
-    var doneCounts = [0, 0, 0];
-    var totalCounts = [34, 33, 33];
-    for (var i = 1; i < currentIdx; i++) doneCounts[ownerOf(i)]++;
+    var doneCounts = [0, 0];
+    for (var i = 1; i < currentIdx; i++) doneCounts[roleOf(i)]++;
 
     var statsEl = $("stats");
     statsEl.textContent = "";
-    for (var p = 0; p < 3; p++) {
+    for (var p = 0; p < CYCLES; p++) {
       var card = document.createElement("div");
-      card.className = "stat-card";
+      card.className = "stat-card" + (p === curRole ? " mine" : "");
       var top = document.createElement("div");
       top.className = "stat-top";
       var nm = document.createElement("span");
-      nm.textContent = NAMES[p];
+      nm.className = "badge " + P_CLS[p];
+      nm.textContent = ROLES[p];
       var dt = document.createElement("span");
       dt.className = "dot";
       dt.style.background = DOTS[p];
@@ -498,7 +506,7 @@
       val.textContent = doneCounts[p] + "건";
       var sub = document.createElement("div");
       sub.className = "stat-sub";
-      sub.textContent = "이번 회차 / " + totalCounts[p] + "회";
+      sub.textContent = "이번 회차 " + PER_ROLE + "회";
       card.appendChild(top); card.appendChild(val); card.appendChild(sub);
       statsEl.appendChild(card);
     }
@@ -506,9 +514,9 @@
     var gridEl = $("grid");
     gridEl.textContent = "";
     var frag = document.createDocumentFragment();
-    for (var n = 1; n <= 100; n++) {
-      var owner = ownerOf(n);
-      if (filter !== "all" && String(owner) !== filter) continue;
+    for (var n = 1; n <= TOTAL; n++) {
+      var role = roleOf(n);
+      if (filter !== "all" && String(role) !== filter) continue;
       var item = document.createElement("div");
       item.className = "item" + (n < currentIdx ? " done" : "") + (n === currentIdx ? " current" : "");
       item.setAttribute("data-idx", String(n));
@@ -530,8 +538,8 @@
         left.appendChild(chk);
       }
       var badge = document.createElement("span");
-      badge.className = "badge " + P_CLS[owner];
-      badge.textContent = NAMES[owner];
+      badge.className = "badge " + P_CLS[role];
+      badge.textContent = ROLES[role];
       item.appendChild(left); item.appendChild(badge);
       frag.appendChild(item);
     }
@@ -577,9 +585,9 @@
     request(action, extra).then(function (st) {
       applyState(st);
       var idx = state.current_idx;
-      var msg = okMsg || ((pad(idx)) + "번 " + NAMES[ownerOf(idx)] + " 차례로 넘겼어요");
+      var msg = okMsg || ((pad(idx)) + "번 " + ROLES[roleOf(idx)] + " 차례로 넘겼어요");
       toast(msg);
-      setSync("live", "실시간 연결됨 · 방금 " + NAMES[ownerOf(idx)] + " 차례로 변경");
+      setSync("live", "실시간 연결됨 · 방금 " + pad(idx) + "번 " + ROLES[roleOf(idx)] + " 차례로 변경");
       $("confirmBar").classList.remove("show");
     }).catch(function (err) {
       toast((err && err.message) || "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.", true);
@@ -603,7 +611,7 @@
 
   $("btnReset").addEventListener("click", function () {
     pendingConfirm = { type: "reset" };
-    $("confirmText").textContent = "1회차 01번(손창현)부터 다시 초기화할까요?";
+    $("confirmText").textContent = "1회차 01번(메인)부터 다시 초기화할까요?";
     $("confirmBar").classList.add("show");
   });
 
@@ -615,9 +623,9 @@
   $("confirmYes").addEventListener("click", function () {
     if (!pendingConfirm) return;
     if (pendingConfirm.type === "reset") {
-      send("reset", null, "1회차 01번부터 다시 시작합니다");
+      send("reset", null, "1회차 01번(메인)부터 다시 시작합니다");
     } else if (pendingConfirm.type === "jump") {
-      send("set", { idx: pendingConfirm.idx }, pad(pendingConfirm.idx) + "번 차례로 이동했어요");
+      send("set", { idx: pendingConfirm.idx }, pad(pendingConfirm.idx) + "번 " + ROLES[roleOf(pendingConfirm.idx)] + " 차례로 이동했어요");
     }
     pendingConfirm = null;
   });
@@ -639,7 +647,7 @@
     if (!idx || idx === state.current_idx) return;
     pendingConfirm = { type: "jump", idx: idx };
     $("confirmText").textContent =
-      pad(idx) + "번(" + NAMES[ownerOf(idx)] + ")을 현재 차례로 변경할까요?";
+      pad(idx) + "번(" + ROLES[roleOf(idx)] + ")을 현재 차례로 변경할까요?";
     $("confirmBar").classList.add("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
